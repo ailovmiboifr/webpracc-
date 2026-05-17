@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ Practice Web v3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>C++ Practice Web v3</h1>
+    <p>Code trực tiếp, tự lưu, thêm task mới, check nhanh offline.</p>
+  </div>
+  <div class="top-actions">
+    <button id="randomBtn">Random bài</button>
+    <button id="exportBtn">Export progress</button>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <input id="searchBox" placeholder="Search task..." />
+    <select id="categoryFilter">
+      <option value="all">Tất cả category</option>
+    </select>
+    <button id="newTaskBtn" class="wide">+ Thêm task mới</button>
+    <div id="taskList"></div>
+  </aside>
+
+  <section class="content">
+    <div class="card">
+      <div class="row">
+        <span class="tag" id="categoryTag"></span>
+        <span class="saved" id="savedStatus">Ready</span>
+      </div>
+      <h2 id="taskTitle"></h2>
+      <p id="taskPrompt"></p>
+
+      <div class="actions">
+        <button id="hintBtn">Hint</button>
+        <button id="solutionBtn">Solution</button>
+        <button id="copyBtn">Copy solution</button>
+        <button id="resetBtn" class="danger">Reset code</button>
+      </div>
+
+      <div id="hintBox" class="note hidden"></div>
+      <pre id="solutionBox" class="hidden"><code></code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Your Code</h3>
+      <textarea id="codeEditor" spellcheck="false" placeholder="Gõ code ở đây..."></textarea>
+      <div class="actions">
+        <button id="saveCodeBtn">Save code</button>
+        <button id="checkBtn">Check nhanh</button>
+        <button id="copyYourCodeBtn">Copy</button>
+      </div>
+      <div id="checkOutput" class="check">Check nhanh sẽ hiện ở đây.</div>
+    </div>
+  </section>
+</main>
+
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Thêm task mới</h2>
+      <button type="button" id="closeModalBtn" class="ghost">Đóng</button>
+    </div>
+
+    <label>Tên task</label>
+    <input id="newTitle" placeholder="VD: Reverse linked list" />
+
+    <label>Category</label>
+    <input id="newCategory" placeholder="VD: Pointer / Recursion / Matrix" />
+
+    <label>Đề bài</label>
+    <textarea id="newPrompt" placeholder="Dán đề bài vào đây..."></textarea>
+
+    <label>Hint</label>
+    <textarea id="newHint" placeholder="Gợi ý ngắn..."></textarea>
+
+    <label>Solution mẫu</label>
+    <textarea id="newSolution" placeholder="Code mẫu hoặc để trống cũng được..."></textarea>
+
+    <div class="actions">
+      <button id="addTaskBtn">Lưu task mới</button>
+      <button id="clearFormBtn" class="ghost">Clear form</button>
+    </div>
+  </div>
+</div>
+
+<script src="tasks.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
